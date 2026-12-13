@@ -1,28 +1,34 @@
+
 package com.taskflow;
 
 import com.taskflow.model.Task;
+import com.taskflow.core.SchedulerEngine;
+import java.time.Duration;
 
 public class Main {
+
     public static void main(String[] args) {
-        System.out.println("================================");
-        System.out.println("          TASKFLOW");
-        System.out.println("================================");
-        System.out.println("Task scheduler initialized.");
-    
-        Task task = new Task("Test Task", java.time.Duration.ofSeconds(5), () -> {
-            System.out.println("excuting task action...");
-        });
-         
+
+        SchedulerEngine scheduler = new SchedulerEngine();
+
+        Task task = new Task(
+            "Test Task",
+            Duration.ofSeconds(3),
+            () -> System.out.println("Task eseguita!")
+        );
+
+        scheduler.addTask(task);
+
+        scheduler.start();
+
         try {
-
-            System.out.println(task.getStatus());
-            task.execute();
-            System.out.println(task.getStatus());
-
-        } catch(Exception e) {
-            System.out.println("Error executing task: " + e.getMessage());
+            Thread.sleep(11000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
-    
-    
+
+        scheduler.stop();
+
+        System.out.println("Scheduler stopped.");
     }
 }

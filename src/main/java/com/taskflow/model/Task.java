@@ -10,6 +10,7 @@ public class Task {
     private Duration interval;
     private TaskStatus status;
     private TaskAction action;
+    private long nextExecutionTime;
 
     public Task(String name, Duration interval, TaskAction action) {
         this.id = UUID.randomUUID();
@@ -48,6 +49,10 @@ public class Task {
         return action;
     }
 
+    public long getNextExecutionTime() {
+        return nextExecutionTime;
+    }
+
     public void setStatus(TaskStatus status) {
         if(status == null) {
             throw new IllegalArgumentException("Task status cannot be null.");
@@ -66,8 +71,12 @@ public class Task {
         System.err.println("Task execution failed: " + e.getMessage());
         this.status = TaskStatus.FAILED;
         throw e;
+     }
     }
-}
+
+    public void scheduleNextExecution() {
+        this.nextExecutionTime = System.nanoTime() + interval.toNanos();
+    }
 
 
 }
